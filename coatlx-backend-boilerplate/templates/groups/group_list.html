@@ -1,0 +1,74 @@
+<!-- g:\Cursos - Practicas\Python\gestion_usuarios\usuarios\templates\users\group_list.html -->
+{% extends 'base.html' %}
+     {% load static %}
+     
+
+    {% block title %}  
+Lista de Grupos
+    {% endblock title %}
+
+{% block styles %}
+     <link href="{% static 'users/css/login.css' %}" rel="stylesheet" />
+     <link href="{% static 'users/css/login2.css' %}" rel="stylesheet" />
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+{% endblock styles %} 
+
+{% block contentBody %} 
+<h1>Administración de Grupos</h1>
+
+<a href="{% url 'groups_app:group-create' %}" class="btn btn-primary mb-3">Crear Nuevo Grupo</a>
+                      <a href="{% url 'home_app:index' %}"><button
+                      type="button"
+                      data-mdb-button-init
+                      data-mdb-ripple-init
+                      class="btn btn-danger mb-3"
+                    >
+                      Regresar
+                    </button></a>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre del Grupo</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for group in groups %}
+<tr class="group-row" data-group-id="{{ group.id }}" style="cursor: pointer;">
+    <th scope="row">{{ group.id }}</th>
+            <td>{{ group.name }}</td>
+            <td>
+                {% comment %}
+                <a href="{% url 'groups_app:group-update' group.pk %}" class="btn btn-sm btn-warning">Editar</a>
+                {% endcomment %}
+                <a href="{% url 'groups_app:group-delete' group.pk %}" class="btn btn-sm btn-danger">Eliminar</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="2">No hay grupos creados.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% block extra_js %}
+<script>
+  // Espera a que todo el documento HTML esté cargado.
+  document.addEventListener("DOMContentLoaded", function () {
+    // Selecciona todas las filas que tienen la clase 'user-row'.
+    const rows = document.querySelectorAll(".group-row");
+
+    // Itera sobre cada fila y le añade un "escuchador" de eventos.
+    rows.forEach((row) => {
+      // El evento que escuchamos es 'dblclick' (doble clic).
+      row.addEventListener("dblclick", function () {
+        const groupId = this.dataset.groupId; // Obtenemos el ID del grupo desde el atributo 'data-group-id'.
+        window.location.href = `${groupId}/edit/`; // Redirigimos el navegador a la URL de edición.
+      });
+    });
+  });
+</script>
+{% endblock extra_js %}
+
+{% endblock contentBody %}

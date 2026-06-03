@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  /* CoatlX / Toyota Acueducto Branding */
+  --color-brand-primary: #C8102E;
+  --color-brand-hover: #A50D24;
+
+  --color-bg-page: #F0F2F5;
+  --color-bg-white: #FFFFFF;
+  --color-bg-dark: #000000;
+
+  --color-text-main: #1A1A1A;
+  --color-text-muted: #6C757D;
+  --color-border-light: #DEE2E6;
+
+  --animate-in: in 0.5s ease-out forwards;
+
+  /* Precision Sharp Edges */
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+}
+
+@keyframes in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light;
+  color: #1A1A1A;
+  background-color: #F0F2F5;
+
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: block;
+  min-height: 100vh;
+  background-color: #F0F2F5;
+  color: #1A1A1A;
+}
+
+/* Scrollbars - Corporate Racing Red */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F0F2F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C8102E;
+  border-radius: 0px;
+}

@@ -1,0 +1,21 @@
+{% comment %} Este es un correo de texto plano. Es más compatible con todos los
+clientes de correo. La etiqueta 'url' de Django construirá el enlace de
+verificación correcto. {% endcomment %} Hola {{ nombres }}, 
+
+    ¡Gracias por registrarte en {{ site_name }}!
+ Para activar tu cuenta y completar tu registro, por favor haz clic en el siguiente enlace: +
+
+{{ protocol }}://{{ domain }}{% url 'users_app:api-activate' uidb64=uid token=token %} 
+
+    Si no puedes hacer clic en el
+enlace, por favor cópialo y pégalo en la barra de direcciones de tu navegador.
+    Este enlace de activación es válido por un tiempo limitado. Si no te registraste
+en nuestro sitio, por favor ignora este correo electrónico. 
+
+Atentamente, El equipo de {{ site_name }} 
+
+
+
+{% comment %} El código de 6 dígitos que generabas
+('{{ codigo }}') ya no es necesario si usas este método de enlace, pero lo
+puedes dejar como una alternativa si lo deseas. {% endcomment %}

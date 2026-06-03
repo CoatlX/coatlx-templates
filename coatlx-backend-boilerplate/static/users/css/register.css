@@ -1,0 +1,33 @@
+.card-registration .select-input.form-control[readonly]:not([disabled]) {
+font-size: 1rem;
+line-height: 2.15;
+padding-left: .75em;
+padding-right: .75em;
+}
+.card-registration .select-arrow {
+top: 13px;
+}
+/* Estilos para la etiqueta del campo 'is_staff' */
+label[for="id_is_staff"] {
+    color: #6c757d; /* Un color gris oscuro */
+    font-size: 1rem;    /* Tamaño de letra estándar */
+    font-weight: 500; /* Un poco más grueso que lo normal */
+}
+
+/* Puedes hacer lo mismo para la etiqueta de 'is_superuser' */
+label[for="id_is_superuser"] {
+    color: #6c757d;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+select[for="id_genero"] {
+    color: #6c757d;
+    font-size: 1rem;
+    font-weight: 500;
+}
+label[for="id_is_superuser"] {
+    color: #6c757d;
+    font-size: 1rem;
+    font-weight: 500;
+}

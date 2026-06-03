@@ -1,0 +1,4 @@
+-r base.txt
+# SQLite is built-in, no driver package needed.
+# Any local-only tools can go here
+django-debug-toolbar>=4.4.6

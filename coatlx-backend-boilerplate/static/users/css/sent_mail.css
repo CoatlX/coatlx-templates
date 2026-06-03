@@ -1,0 +1,11 @@
+  body,
+  html {
+    height: 100%;
+    background-color: #f8f9fa;
+  }
+  .container-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+  }

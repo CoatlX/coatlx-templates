@@ -1,0 +1,232 @@
+{% extends 'base.html' %} {% load static %} {% block title %} Registrar usuario
+{% endblock title %} 
+{% block styles %}
+<link href="{% static 'admins/css/multigroups.css' %}" rel="stylesheet" />
+
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+  integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+  crossorigin="anonymous"
+/>
+{{ form.media }} 
+{% comment %}
+  Esta es la parte más importante. Django es lo suficientemente inteligente como para saber qué
+  archivos CSS y JS necesita un widget. Al añadir {{ form.media }}, le dices a la
+  plantilla que renderice las etiquetas <link /> y <script> que el FilteredSelectMultiple
+  requiere para funcionar.
+  Lo colocamos en el bloque styles para que se cargue en el <head> de tu HTML.
+  Esto reemplaza la necesidad de cargar manualmente los archivos JS del admin.
+{% endcomment %}
+    {% endblock styles %} 
+    {% block contentBody %}
+  <section class="h-100 bg-dark">
+    <div class="container py-5 h-100">
+      <div class="row d-flex justify-content-center align-items-center h-100">
+        <div class="col">
+          <div class="card card-registration my-4">
+            <div class="row g-0">
+              <div class="card-body p-md-5 text-black">
+                <form method="post">
+                  {% comment %}id="register-form"{% endcomment %} {% csrf_token %}
+                  <h3 class="mb-5 text-uppercase">Registro de usuarios</h3>
+                  
+                  {% if form.non_field_errors %}
+                    <div class="alert alert-danger" role="alert">
+                      {{ form.non_field_errors }}
+                    </div>
+                  {% endif %}
+
+                  <div class="row">
+                    <div class="col-md-6 mb-4">
+                      <div data-mdb-input-init class="form-outline">
+                        <label
+                          for="{{ form.username.id_for_label }}"
+                          class="form-label text-muted"
+                          >Nombre de usuario</label
+                        >
+                        {{form.username}}
+                        {% if form.username.errors %}
+                          <div class="text-danger fw-bold">
+                             <ins> {{ form.username.errors }}</ins>
+                          </div>
+                        {% endif %}
+                      </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                      <!-- Contenedor Flex para centrar los elementos -->
+                      <div
+                        class="d-flex justify-content-center align-items-center h-100"
+                      >
+                        <div class="form-check me-5">
+                          <!-- me-5 añade un margen a la derecha -->
+                          {{ form.is_staff }} {{ form.is_staff.label_tag }}
+                        </div>
+                        <div class="form-check">
+                          {{ form.is_superuser }} {{ form.is_superuser.label_tag}}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6 mb-4">
+                      <div data-mdb-input-init class="form-outline">
+                        <label
+                          for="{{ form.nombres.id_for_label }}"
+                          class="form-label text-muted"
+                          >Nombres</label
+                        >
+                        {{form.nombres}}
+                      </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                      <div data-mdb-input-init class="form-outline">
+                        <label
+                          for="{{ form.apellidos.id_for_label }}"
+                          class="form-label text-muted"
+                          >Apellidos</label
+                        >
+                        {{form.apellidos}}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-6 mb-4">
+                      <div data-mdb-input-init class="form-outline">
+                        <label
+                          for="{{ form.email.id_for_label }}"
+                          class="form-label text-muted"
+                          >Correo electrónico</label
+                        >
+                        {{form.email}}
+                      </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                      <div data-mdb-input-init class="form-outline">
+                        <label
+                          for="{{ form.genero.id_for_label }}"
+                          class="form-label text-muted"
+                          >Género</label
+                        >
+                        {{ form.genero }}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row justify-content-center">
+                    <div class="col-md-6 mb-4">
+                      <div data-mdb-input-init class="form-outline">
+                        <label
+                          for="{{ form.password1.id_for_label }}"
+                          class="form-label text-muted"
+                          >Contraseña</label
+                        >
+                        {{form.password1}}
+                      {% if form.password1.errors %}
+                        <div class="text-danger">
+                            {{ form.password1.errors }}
+                        </div>
+                      {% endif %}
+
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row justify-content-center">
+                    <div class="col-md-6 mb-4">
+                      <div data-mdb-input-init class="form-outline">
+                        <label
+                          for="{{ form.password2.id_for_label }}"
+                          class="form-label text-muted"
+                          >Confirmar Contraseña</label
+                        >
+                        {{form.password2}}
+                        {% if form.password2.errors %}
+                          <div class="text-danger fw-bold">
+                              <ins>{{ form.password2.errors }}</ins>
+                          </div>
+                        {% endif %}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-12 mb-4">
+<div class="mb-3">
+    <label for="{{ form.groups.id_for_label }}" class="form-label">{{ form.groups.label }}</label>
+    {{ form.groups }}
+    {% if form.groups.errors %}
+        <div class="text-danger">
+            {{ form.groups.errors.as_text }}
+        </div>
+    {% endif %}
+</div>
+                    </div>
+                  </div>
+                  <div class="d-flex justify-content-end pt-3">
+                    <button
+                      type="reset"
+                      data-mdb-button-init
+                      data-mdb-ripple-init
+                      class="btn btn-light btn-lg"
+                    >
+                      Resetear
+                    </button>
+                    <button
+                      type="submit"
+                      data-mdb-button-init
+                      data-mdb-ripple-init
+                      class="btn btn-warning btn-lg ms-2"
+                    >
+                      Registrar
+                    </button>
+                  </div>
+                </form>
+                <a href="{% url 'home_app:index' %}"><button
+                      type="button"
+                      data-mdb-button-init
+                      data-mdb-ripple-init
+                      class="btn btn-danger btn-lg ms-2"
+                    >
+                      Cancelar
+                    </button></a>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endblock contentBody %}
+
+  {% block scripts %}
+  {{ block.super }}
+<!-- FORMA DEFINITIVA: Carga manual de todos los scripts en orden -->
+
+<!-- 1. Dependencias básicas del admin de Django -->
+<script src="{% static 'admin/js/vendor/jquery/jquery.min.js' %}"></script>
+<script src="{% static 'admin/js/jquery.init.js' %}"></script>
+<script src="{% static 'admin/js/core.js' %}"></script>
+
+<!-- ESTA ES LA LÍNEA QUE FALTABA: Carga el catálogo de traducciones JS (incluye 'interpolate') -->
+<script type="text/javascript" src="{% url 'javascript-catalog' %}"></script>
+
+<script type="text/javascript">
+  console.log(
+    "DEBUG: Después de core.js. typeof interpolate:",
+    typeof interpolate
+  );
+</script>
+
+<!-- 2. Scripts específicos del widget FilteredSelectMultiple -->
+<script src="{% static 'admin/js/SelectBox.js' %}"></script>
+<script src="{% static 'admin/js/SelectFilter2.js' %}"></script>
+
+<!-- 3. Inicialización del widget para nuestro campo específico -->
+<script type="text/javascript">
+  (function ($) {
+    // El ID por defecto para el campo 'permissions' es 'id_permissions'
+    SelectFilter.init("id_permissions", "permisos", 0, '{% static "admin/" %}');
+  })(django.jQuery);
+</script>
+  
+  {% endblock scripts %}
