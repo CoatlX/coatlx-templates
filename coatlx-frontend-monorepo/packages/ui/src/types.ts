@@ -18,5 +18,6 @@ export type User = {
     is_active?: boolean;
     is_superuser?: boolean;
     groups?: any[];
+    foto?: string;
 };
 

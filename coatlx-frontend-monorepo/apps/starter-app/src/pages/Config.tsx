@@ -1,167 +1,222 @@
-import { useForm } from 'react-hook-form';
-import { useState } from 'react';
-import { useAuthStore, api } from '@coatlx/auth';
+import { useState, useEffect } from 'react';
+import { Palette, Check, Sun, Moon } from 'lucide-react';
 import { toast } from 'react-hot-toast';
-import { KeyRound, Loader2, User as UserIcon } from 'lucide-react';
+
+interface ThemeDefinition {
+    id: string;
+    name: string;
+    type: 'claro' | 'oscuro';
+    bg: string;
+    cardBg: string;
+    primary: string;
+    text: string;
+    description: string;
+}
+
+const themes: ThemeDefinition[] = [
+    // 4 Claros
+    {
+        id: 'coatlx-red',
+        name: 'CoatlX Rojo',
+        type: 'claro',
+        bg: '#F0F2F5',
+        cardBg: '#FFFFFF',
+        primary: '#C8102E',
+        text: '#1A1A1A',
+        description: 'Tema corporativo oficial CoatlX claro con acentos rojos.'
+    },
+    {
+        id: 'ocean-blue',
+        name: 'Azul Océano',
+        type: 'claro',
+        bg: '#F0F9FF',
+        cardBg: '#FFFFFF',
+        primary: '#0284C7',
+        text: '#0F172A',
+        description: 'Fresco e institucional con acentos azules relajantes.'
+    },
+    {
+        id: 'forest-emerald',
+        name: 'Bosque Esmeralda',
+        type: 'claro',
+        bg: '#F0FDF4',
+        cardBg: '#FFFFFF',
+        primary: '#059669',
+        text: '#061F14',
+        description: 'Limpio y natural con acentos verdes ecológicos.'
+    },
+    {
+        id: 'corporate-slate',
+        name: 'Gris Corporativo',
+        type: 'claro',
+        bg: '#F8FAFC',
+        cardBg: '#FFFFFF',
+        primary: '#475569',
+        text: '#0F172A',
+        description: 'Tema neutral de oficina sobrio con escala de grises.'
+    },
+    // 4 Oscuros
+    {
+        id: 'obsidian-dark',
+        name: 'Rojo Obsidiana',
+        type: 'oscuro',
+        bg: '#09090B',
+        cardBg: '#18181B',
+        primary: '#EF4444',
+        text: '#FAFAFA',
+        description: 'Tema oscuro de alto contraste con acentos rojos intensos.'
+    },
+    {
+        id: 'deep-sapphire',
+        name: 'Zafiro Nocturno',
+        type: 'oscuro',
+        bg: '#030712',
+        cardBg: '#111827',
+        primary: '#38BDF8',
+        text: '#F9FAFB',
+        description: 'Tema oscuro azulado profundo con acentos cian.'
+    },
+    {
+        id: 'midnight-emerald',
+        name: 'Esmeralda Medianoche',
+        type: 'oscuro',
+        bg: '#030F0C',
+        cardBg: '#0A1C17',
+        primary: '#34D399',
+        text: '#F4FBF7',
+        description: 'Tema oscuro elegante con acentos en verde jade.'
+    },
+    {
+        id: 'cyber-amber',
+        name: 'Ámbar Terminal',
+        type: 'oscuro',
+        bg: '#0A0906',
+        cardBg: '#15120C',
+        primary: '#F59E0B',
+        text: '#FEFDFC',
+        description: 'Estilo terminal clásico retro con iluminación ámbar.'
+    }
+];
 
 export default function Config() {
-    const { user, logout } = useAuthStore();
-    const [isLoading, setIsLoading] = useState(false);
-    const { register, handleSubmit, reset, formState: { errors } } = useForm({
-        defaultValues: {
-            current_password: '',
-            new_password: '',
-            confirm_password: ''
-        }
-    });
+    const [currentTheme, setCurrentTheme] = useState('coatlx-red');
 
-    const onSubmit = async (data: any) => {
-        if (data.new_password !== data.confirm_password) {
-            toast.error('Las contraseñas nuevas no coinciden');
-            return;
-        }
+    useEffect(() => {
+        const storedTheme = localStorage.getItem('coatlx-theme') || 'coatlx-red';
+        setCurrentTheme(storedTheme);
+    }, []);
 
-        setIsLoading(true);
-        try {
-            const response = await api.post('/change-password/', {
-                current_password: data.current_password,
-                new_password: data.new_password
-            });
-            toast.success(response.data.message || 'Contraseña cambiada exitosamente.');
-            reset();
-            // Cerrar sesión para forzar nuevo inicio
-            setTimeout(() => {
-                logout();
-            }, 1500);
-        } catch (error: any) {
-            const errorMsg = error.response?.data?.error || 'Error al cambiar la contraseña.';
-            toast.error(errorMsg);
-        } finally {
-            setIsLoading(false);
-        }
+    const handleThemeChange = (themeId: string, themeName: string) => {
+        setCurrentTheme(themeId);
+        localStorage.setItem('coatlx-theme', themeId);
+        document.documentElement.setAttribute('data-theme', themeId);
+        toast.success(`Tema cambiado a ${themeName}`);
     };
+
+    const lightThemes = themes.filter(t => t.type === 'claro');
+    const darkThemes = themes.filter(t => t.type === 'oscuro');
 
     return (
         <div className="space-y-8">
             {/* Header */}
-            <div className="border-l-4 border-[#C8102E] pl-5">
+            <div className="border-l-4 border-brand-primary pl-5">
                 <h1 className="text-2xl font-black tracking-tight text-neutral-900">
-                    Configuración del <span className="text-[#C8102E]">Sistema</span>
+                    Personalización de la <span className="text-brand-primary">Plataforma</span>
                 </h1>
                 <p className="text-neutral-500 font-medium text-sm mt-1">
-                    Ajustes de cuenta y preferencias de seguridad del operador.
+                    Cambia la apariencia y el tema de color global de tu entorno de trabajo.
                 </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
-                {/* Profile Card */}
-                <div className="bg-white border-2 border-neutral-200 p-6 rounded-none flex flex-col justify-between">
-                    <div>
-                        <div className="flex items-center gap-3 border-b border-neutral-200 pb-4 mb-4">
-                            <span className="p-2 bg-neutral-100 text-neutral-800">
-                                <UserIcon size={20} />
-                            </span>
-                            <h3 className="text-md font-black text-neutral-800 uppercase tracking-wide">Perfil Administrativo</h3>
-                        </div>
-                        {user && (
-                            <div className="grid grid-cols-2 gap-4 text-sm font-medium">
-                                <div>
-                                    <p className="text-neutral-400 text-2xs font-bold uppercase tracking-wider">Nombre Completo</p>
-                                    <p className="text-neutral-800 mt-1">{user.nombres} {user.apellidos}</p>
-                                </div>
-                                <div>
-                                    <p className="text-neutral-400 text-2xs font-bold uppercase tracking-wider">Nombre de Usuario</p>
-                                    <p className="text-neutral-800 mt-1 font-mono text-xs">@{user.username}</p>
-                                </div>
-                                <div>
-                                    <p className="text-neutral-400 text-2xs font-bold uppercase tracking-wider">Correo Institucional</p>
-                                    <p className="text-neutral-800 mt-1 truncate">{user.email}</p>
-                                </div>
-                                <div>
-                                    <p className="text-neutral-400 text-2xs font-bold uppercase tracking-wider">Rol de Sistema</p>
-                                    <p className="text-neutral-800 mt-1 uppercase text-xs font-extrabold text-[#C8102E]">
-                                        {user.is_superuser ? 'Superusuario' : (user.is_staff ? 'Administrador' : 'Operador')}
-                                    </p>
-                                </div>
-                            </div>
-                        )}
-                    </div>
-                    <div className="border-t border-neutral-100 pt-4 mt-6 text-2xs font-bold text-neutral-400 uppercase tracking-widest">
-                        Sesión Activa - CoatlX Standard
-                    </div>
+            {/* Light Themes Grid */}
+            <div>
+                <div className="flex items-center gap-2 border-b border-neutral-200 pb-3 mb-6">
+                    <Sun size={18} className="text-amber-500" />
+                    <h2 className="text-sm font-black text-neutral-800 uppercase tracking-widest">
+                        Temas Claros
+                    </h2>
                 </div>
 
-                {/* Change Password Card */}
-                <div className="bg-white border-2 border-neutral-200 p-6 rounded-none">
-                    <div className="flex items-center gap-3 border-b border-neutral-200 pb-4 mb-5">
-                        <span className="p-2 bg-neutral-100 text-neutral-800">
-                            <KeyRound size={20} />
-                        </span>
-                        <h3 className="text-md font-black text-neutral-800 uppercase tracking-wide">Seguridad de la Cuenta</h3>
-                    </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {lightThemes.map((theme) => {
+                        const isActive = currentTheme === theme.id;
+                        return (
+                            <button
+                                key={theme.id}
+                                onClick={() => handleThemeChange(theme.id, theme.name)}
+                                className={`group flex flex-col justify-between text-left p-5 border-2 transition-all cursor-pointer rounded-none relative overflow-hidden h-44 ${
+                                    isActive
+                                        ? 'border-brand-primary bg-white shadow-lg'
+                                        : 'border-neutral-200 bg-white hover:border-neutral-400'
+                                }`}
+                            >
+                                {isActive && (
+                                    <span className="absolute top-2 right-2 bg-brand-primary text-white p-1 rounded-sm">
+                                        <Check size={12} className="stroke-[3]" />
+                                    </span>
+                                )}
+                                
+                                <div>
+                                    <h3 className="font-black text-sm text-neutral-900 uppercase tracking-wider">{theme.name}</h3>
+                                    <p className="text-2xs font-semibold text-neutral-400 mt-1 uppercase tracking-wider">Claro</p>
+                                    <p className="text-xs text-neutral-500 mt-2 font-medium leading-relaxed">{theme.description}</p>
+                                </div>
 
-                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                        {/* Current Password */}
-                        <div>
-                            <label className="block text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-1">Contraseña Actual</label>
-                            <input
-                                type="password"
-                                placeholder="••••••••"
-                                {...register('current_password', { required: 'La contraseña actual es obligatoria' })}
-                                className="w-full px-3 py-2 border-2 border-neutral-200 focus:outline-none focus:border-[#C8102E] text-xs bg-white font-medium text-neutral-800 transition-colors placeholder:text-neutral-400 rounded-none"
-                            />
-                            {errors.current_password && (
-                                <p className="text-2xs font-bold text-[#C8102E] mt-1 uppercase tracking-wide">{errors.current_password.message}</p>
-                            )}
-                        </div>
+                                {/* Palette Preview */}
+                                <div className="flex gap-1.5 mt-4 pt-3 border-t border-neutral-100 w-full">
+                                    <span className="h-4 w-4 rounded-full border border-neutral-200" style={{ backgroundColor: theme.primary }} title="Color Primario" />
+                                    <span className="h-4 w-4 rounded-full border border-neutral-200" style={{ backgroundColor: theme.bg }} title="Fondo de Página" />
+                                    <span className="h-4 w-4 rounded-full border border-neutral-200" style={{ backgroundColor: theme.cardBg }} title="Fondo de Tarjeta" />
+                                </div>
+                            </button>
+                        );
+                    })}
+                </div>
+            </div>
 
-                        {/* New Password */}
-                        <div>
-                            <label className="block text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-1">Nueva Contraseña</label>
-                            <input
-                                type="password"
-                                placeholder="Mínimo 8 caracteres"
-                                {...register('new_password', { 
-                                    required: 'La nueva contraseña es obligatoria',
-                                    minLength: { value: 8, message: 'La contraseña debe tener al menos 8 caracteres' }
-                                })}
-                                className="w-full px-3 py-2 border-2 border-neutral-200 focus:outline-none focus:border-[#C8102E] text-xs bg-white font-medium text-neutral-800 transition-colors placeholder:text-neutral-400 rounded-none"
-                            />
-                            {errors.new_password && (
-                                <p className="text-2xs font-bold text-[#C8102E] mt-1 uppercase tracking-wide">{errors.new_password.message}</p>
-                            )}
-                        </div>
+            {/* Dark Themes Grid */}
+            <div className="pt-4">
+                <div className="flex items-center gap-2 border-b border-neutral-200 pb-3 mb-6">
+                    <Moon size={18} className="text-indigo-500" />
+                    <h2 className="text-sm font-black text-neutral-800 uppercase tracking-widest">
+                        Temas Oscuros
+                    </h2>
+                </div>
 
-                        {/* Confirm New Password */}
-                        <div>
-                            <label className="block text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-1">Confirmar Nueva Contraseña</label>
-                            <input
-                                type="password"
-                                placeholder="Confirma tu contraseña"
-                                {...register('confirm_password', { required: 'Confirmar la contraseña es obligatorio' })}
-                                className="w-full px-3 py-2 border-2 border-neutral-200 focus:outline-none focus:border-[#C8102E] text-xs bg-white font-medium text-neutral-800 transition-colors placeholder:text-neutral-400 rounded-none"
-                            />
-                            {errors.confirm_password && (
-                                <p className="text-2xs font-bold text-[#C8102E] mt-1 uppercase tracking-wide">{errors.confirm_password.message}</p>
-                            )}
-                        </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {darkThemes.map((theme) => {
+                        const isActive = currentTheme === theme.id;
+                        return (
+                            <button
+                                key={theme.id}
+                                onClick={() => handleThemeChange(theme.id, theme.name)}
+                                className={`group flex flex-col justify-between text-left p-5 border-2 transition-all cursor-pointer rounded-none relative overflow-hidden h-44 ${
+                                    isActive
+                                        ? 'border-brand-primary bg-white shadow-lg'
+                                        : 'border-neutral-200 bg-white hover:border-neutral-400'
+                                }`}
+                            >
+                                {isActive && (
+                                    <span className="absolute top-2 right-2 bg-brand-primary text-white p-1 rounded-sm">
+                                        <Check size={12} className="stroke-[3]" />
+                                    </span>
+                                )}
+                                
+                                <div>
+                                    <h3 className="font-black text-sm text-neutral-900 uppercase tracking-wider">{theme.name}</h3>
+                                    <p className="text-2xs font-semibold text-neutral-400 mt-1 uppercase tracking-wider">Oscuro</p>
+                                    <p className="text-xs text-neutral-500 mt-2 font-medium leading-relaxed">{theme.description}</p>
+                                </div>
 
-                        {/* Submit Button */}
-                        <button
-                            type="submit"
-                            disabled={isLoading}
-                            className="w-full bg-black hover:bg-[#C8102E] disabled:bg-neutral-800 text-white py-2.5 px-4 font-black uppercase tracking-widest text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer select-none rounded-none"
-                        >
-                            {isLoading ? (
-                                <>
-                                    <Loader2 size={13} className="animate-spin" />
-                                    ACTUALIZANDO...
-                                </>
-                            ) : (
-                                'CAMBIAR CONTRASEÑA'
-                            )}
-                        </button>
-                    </form>
+                                {/* Palette Preview */}
+                                <div className="flex gap-1.5 mt-4 pt-3 border-t border-neutral-100 w-full">
+                                    <span className="h-4 w-4 rounded-full border border-neutral-200" style={{ backgroundColor: theme.primary }} title="Color Primario" />
+                                    <span className="h-4 w-4 rounded-full border border-neutral-200" style={{ backgroundColor: theme.bg }} title="Fondo de Página" />
+                                    <span className="h-4 w-4 rounded-full border border-neutral-200" style={{ backgroundColor: theme.cardBg }} title="Fondo de Tarjeta" />
+                                </div>
+                            </button>
+                        );
+                    })}
                 </div>
             </div>
         </div>

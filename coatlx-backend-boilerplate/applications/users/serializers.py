@@ -41,6 +41,7 @@ class UserSerializer(serializers.ModelSerializer):
             'is_active',
             'is_superuser',
             'groups',
+            'foto',
         )
 
 
@@ -92,6 +93,7 @@ class UserUpdateSerializer(serializers.ModelSerializer):
             'nombres',
             'apellidos',
             'genero',
+            'foto',
         )
 
 

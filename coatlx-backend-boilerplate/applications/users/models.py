@@ -29,6 +29,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     codregistro = models.CharField(max_length=6, blank=True)
     is_staff = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
+    foto = models.ImageField(upload_to='users/', null=True, blank=True)
 
 
     USERNAME_FIELD = 'username'

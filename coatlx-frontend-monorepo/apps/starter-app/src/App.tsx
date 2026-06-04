@@ -16,6 +16,7 @@ import Groups from './pages/Groups';
 import Config from './pages/Config';
 import Profile from './pages/Profile';
 import Login from './pages/Login';
+import Security from './pages/Security';
 
 // Navigation items definition
 const navigationItems: MenuItem[] = [
@@ -43,7 +44,7 @@ function MainLayout() {
     const activeSection = getActiveSection();
 
     return (
-        <div className="min-h-screen bg-[#F0F2F5]">
+        <div className="min-h-screen bg-bg-page text-text-main">
             {/* Sidebar Navigation */}
             {user && (
                 <Sidebar
@@ -52,7 +53,7 @@ function MainLayout() {
                     activeSection={activeSection}
                     onLogout={logout}
                     user={user}
-                    menuItems={navigationItems}
+                    menuItems={navigationItems.filter(item => item.id !== 'perfil')}
                 />
             )}
 
@@ -92,6 +93,7 @@ function MainLayout() {
                         />
                         <Route path="/perfil" element={<Profile />} />
                         <Route path="/config" element={<Config />} />
+                        <Route path="/seguridad" element={<Security />} />
                     </Routes>
                 </main>
             </div>
@@ -102,9 +104,11 @@ function MainLayout() {
 export default function App() {
     const { initialize } = useAuthStore();
 
-    // Initialize session from localStorage on application mount
+    // Initialize session and theme from localStorage on application mount
     useEffect(() => {
         initialize();
+        const storedTheme = localStorage.getItem('coatlx-theme') || 'coatlx-red';
+        document.documentElement.setAttribute('data-theme', storedTheme);
     }, [initialize]);
 
     return (

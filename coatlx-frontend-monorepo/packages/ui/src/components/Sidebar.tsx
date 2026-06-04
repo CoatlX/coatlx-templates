@@ -28,8 +28,8 @@ export default function Sidebar({
     user,
     menuItems,
     logoSrc = '/oz-logo.png',
-    brandTitle = 'TOYOTA',
-    brandSubtitle = 'Acueducto B&P'
+    brandTitle = 'CoatlX',
+    brandSubtitle = 'Sistemas'
 }: SidebarProps) {
     const navigate = useNavigate();
     const isAdmin = user?.is_staff || user?.is_superuser;
@@ -64,7 +64,7 @@ export default function Sidebar({
                     </div>
                     <button
                         onClick={toggleSidebar}
-                        className="flex h-8 w-8 items-center justify-center rounded-sm border border-neutral-800 bg-neutral-900 text-neutral-400 hover:bg-[#C8102E] hover:border-[#C8102E] hover:text-white transition-all"
+                        className="flex h-8 w-8 items-center justify-center rounded-sm border border-neutral-800 bg-neutral-900 text-neutral-400 hover:bg-brand-primary hover:border-brand-primary hover:text-white transition-all"
                     >
                         {isOpen ? <ChevronLeft size={18} /> : <ChevronRight size={18} />}
                     </button>
@@ -94,9 +94,9 @@ export default function Sidebar({
                                 className={cn(
                                     "group relative flex w-full items-center gap-3 rounded-none px-3 py-3 text-sm font-medium transition-all duration-200",
                                     isActive
-                                        ? "bg-[#C8102E] text-white shadow-lg shadow-[#C8102E]/20"
+                                        ? "bg-brand-primary text-white shadow-lg shadow-brand-primary/20"
                                         : isAdminItem
-                                            ? "text-[#C8102E] hover:bg-[#C8102E]/10 border-l-2 border-[#C8102E]/30 hover:border-[#C8102E]"
+                                            ? "text-brand-primary hover:bg-brand-primary/10 border-l-2 border-brand-primary/30 hover:border-brand-primary"
                                             : "text-neutral-500 hover:bg-neutral-900 hover:text-white"
                                 )}
                             >
@@ -107,7 +107,7 @@ export default function Sidebar({
                                         isActive
                                             ? "text-white"
                                             : isAdminItem
-                                                ? "text-[#C8102E]"
+                                                ? "text-brand-primary"
                                                 : "text-neutral-600 group-hover:text-white"
                                     )}
                                 />
@@ -127,7 +127,7 @@ export default function Sidebar({
 
                                 {/* Admin indicator when collapsed */}
                                 {isAdminItem && !isOpen && (
-                                    <span className="absolute top-1 right-1 h-1.5 w-1.5 bg-[#C8102E] rounded-full" />
+                                    <span className="absolute top-1 right-1 h-1.5 w-1.5 bg-brand-primary rounded-full" />
                                 )}
                             </button>
                         );
