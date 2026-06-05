@@ -33,8 +33,48 @@ export default function Login() {
     };
 
     return (
-        <div className="min-h-screen bg-bg-page text-text-main flex items-center justify-center p-4">
-            <div className="w-full max-w-md bg-white border-2 border-neutral-200 p-8 shadow-2xl relative">
+        <div className="min-h-screen bg-bg-page text-text-main flex items-center justify-center p-4 relative overflow-hidden">
+            {/* Imagen 1 (Top) */}
+            <img 
+                src="/login-bg-1.jfif" 
+                alt="Top background" 
+                className="absolute opacity-50 z-0 pointer-events-none select-none transition-all
+                           top-4 sm:top-8 md:top-[calc(50%-240px-180px)] 
+                           h-20 sm:h-28 md:h-40 lg:h-48 w-auto object-contain
+                           left-1/2 -translate-x-1/2"
+            />
+
+            {/* Imagen 2 (Left) */}
+            <img 
+                src="/login-bg-2.jfif" 
+                alt="Left background" 
+                className="hidden md:block absolute opacity-50 z-0 pointer-events-none select-none transition-all
+                           left-[calc(50%-224px-180px)] lg:left-[calc(50%-224px-220px)]
+                           top-1/2 -translate-y-1/2
+                           h-40 lg:h-48 w-auto object-contain"
+            />
+
+            {/* Imagen 3 (Right) */}
+            <img 
+                src="/login-bg-3.jpg" 
+                alt="Right background" 
+                className="hidden md:block absolute opacity-50 z-0 pointer-events-none select-none transition-all
+                           left-[calc(50%+224px+20px)] lg:left-[calc(50%+224px+40px)]
+                           top-1/2 -translate-y-1/2
+                           h-40 lg:h-48 w-auto object-contain"
+            />
+
+            {/* Imagen 4 (Bottom) */}
+            <img 
+                src="/login-bg-4.jfif" 
+                alt="Bottom background" 
+                className="absolute opacity-50 z-0 pointer-events-none select-none transition-all
+                           bottom-4 sm:bottom-8 md:top-[calc(50%+240px+40px)]
+                           h-20 sm:h-28 md:h-40 lg:h-48 w-auto object-contain
+                           left-1/2 -translate-x-1/2"
+            />
+
+            <div className="w-full max-w-md bg-white border-2 border-neutral-200 p-8 shadow-2xl relative z-10">
                 {/* Branding Accent Top Border */}
                 <div className="absolute top-0 left-0 w-full h-1 bg-brand-primary"></div>
 
