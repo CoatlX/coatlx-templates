@@ -39,7 +39,7 @@ export default function Login() {
                 src="/login-bg-1.jfif" 
                 alt="Top background" 
                 className="absolute opacity-50 z-0 pointer-events-none select-none transition-all
-                           top-4 sm:top-8 md:top-[calc(50%-240px-180px)] 
+                           top-10 sm:top-14 md:top-[calc(50%-240px-110px)] 
                            h-20 sm:h-28 md:h-40 lg:h-48 w-auto object-contain
                            left-1/2 -translate-x-1/2"
             />
@@ -49,7 +49,7 @@ export default function Login() {
                 src="/login-bg-2.jfif" 
                 alt="Left background" 
                 className="hidden md:block absolute opacity-50 z-0 pointer-events-none select-none transition-all
-                           left-[calc(50%-224px-180px)] lg:left-[calc(50%-224px-220px)]
+                           right-[calc(50%+224px+250px)]
                            top-1/2 -translate-y-1/2
                            h-40 lg:h-48 w-auto object-contain"
             />
@@ -59,7 +59,7 @@ export default function Login() {
                 src="/login-bg-3.jpg" 
                 alt="Right background" 
                 className="hidden md:block absolute opacity-50 z-0 pointer-events-none select-none transition-all
-                           left-[calc(50%+224px+20px)] lg:left-[calc(50%+224px+40px)]
+                           left-[calc(50%+224px+80px)] lg:left-[calc(50%+224px+120px)]
                            top-1/2 -translate-y-1/2
                            h-40 lg:h-48 w-auto object-contain"
             />
@@ -69,7 +69,7 @@ export default function Login() {
                 src="/login-bg-4.jfif" 
                 alt="Bottom background" 
                 className="absolute opacity-50 z-0 pointer-events-none select-none transition-all
-                           bottom-4 sm:bottom-8 md:top-[calc(50%+240px+40px)]
+                           bottom-[10%] md:bottom-[12%]
                            h-20 sm:h-28 md:h-40 lg:h-48 w-auto object-contain
                            left-1/2 -translate-x-1/2"
             />
