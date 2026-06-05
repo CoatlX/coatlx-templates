@@ -49,7 +49,7 @@ export default function Login() {
                 src="/login-bg-2.jfif" 
                 alt="Left background" 
                 className="hidden md:block absolute opacity-50 z-0 pointer-events-none select-none transition-all
-                           right-[calc(50%+224px+250px)]
+                           right-[calc(50%+224px+100px)]
                            top-1/2 -translate-y-1/2
                            h-40 lg:h-48 w-auto object-contain"
             />
@@ -69,7 +69,7 @@ export default function Login() {
                 src="/login-bg-4.jfif" 
                 alt="Bottom background" 
                 className="absolute opacity-50 z-0 pointer-events-none select-none transition-all
-                           bottom-[10%] md:bottom-[12%]
+                           bottom-[calc(5%-65px)] md:bottom-[calc(7%-65px)]
                            h-20 sm:h-28 md:h-40 lg:h-48 w-auto object-contain
                            left-1/2 -translate-x-1/2"
             />
