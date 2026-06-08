@@ -62,7 +62,7 @@ export default function DataTable<TData, TValue>({
                         onChange={(event) =>
                             table.getColumn(searchColumn)?.setFilterValue(event.target.value)
                         }
-                        className="w-full pl-9 pr-4 py-2 border-2 border-neutral-200 focus:outline-none focus:border-[#C8102E] text-sm bg-white font-medium text-neutral-800 transition-colors placeholder:text-neutral-400 rounded-none"
+                        className="w-full pl-9 pr-4 py-2 border-2 border-neutral-200 focus:outline-none focus:border-brand-primary text-sm bg-white font-medium text-neutral-800 transition-colors placeholder:text-neutral-400 rounded-none"
                     />
                 </div>
             )}
@@ -151,7 +151,7 @@ export default function DataTable<TData, TValue>({
                             onChange={(e) => {
                                 table.setPageSize(Number(e.target.value));
                             }}
-                            className="bg-white border-2 border-neutral-200 text-xs font-bold text-neutral-700 py-1 px-2 focus:outline-none focus:border-[#C8102E] transition-colors rounded-none"
+                            className="bg-white border-2 border-neutral-200 text-xs font-bold text-neutral-700 py-1 px-2 focus:outline-none focus:border-brand-primary transition-colors rounded-none"
                         >
                             {[5, 10, 20, 30, 50].map((pageSize) => (
                                 <option key={pageSize} value={pageSize}>

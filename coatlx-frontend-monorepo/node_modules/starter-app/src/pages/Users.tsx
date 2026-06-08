@@ -146,7 +146,7 @@ export default function Users() {
             cell: ({ getValue }) => {
                 const isStaff = getValue() as boolean;
                 return isStaff ? (
-                    <span className="px-2 py-0.5 text-2xs font-extrabold uppercase bg-[#C8102E]/10 text-[#C8102E] tracking-wider">
+                    <span className="px-2 py-0.5 text-2xs font-extrabold uppercase bg-brand-primary/10 text-brand-primary tracking-wider">
                         Administrador
                     </span>
                 ) : (
@@ -170,7 +170,7 @@ export default function Users() {
                     {row.original.is_active !== false && (
                         <button
                             onClick={() => handleDelete(row.original.id)}
-                            className="p-1 border border-neutral-300 hover:border-[#C8102E] hover:bg-[#C8102E]/5 text-neutral-600 hover:text-[#C8102E] transition-colors"
+                            className="p-1 border border-neutral-300 hover:border-brand-primary hover:bg-brand-primary/5 text-neutral-600 hover:text-brand-primary transition-colors"
                             title="Desactivar Usuario"
                         >
                             <Trash2 size={13} />
@@ -184,10 +184,10 @@ export default function Users() {
     return (
         <div className="flex flex-col gap-6">
             {/* Header */}
-            <div className="flex items-start justify-between border-l-4 border-[#C8102E] pl-5">
+            <div className="flex items-start justify-between border-l-4 border-brand-primary pl-5">
                 <div>
                     <h1 className="text-2xl font-black tracking-tight text-neutral-900">
-                        Gestión de <span className="text-[#C8102E]">Usuarios</span>
+                        Gestión de <span className="text-brand-primary">Usuarios</span>
                     </h1>
                     <p className="text-neutral-500 font-medium text-sm mt-1">
                         Administra operadores de sistema, contraseñas, roles y accesos grupales.
@@ -195,7 +195,7 @@ export default function Users() {
                 </div>
                 <button
                     onClick={() => setIsCreateOpen(true)}
-                    className="bg-black hover:bg-[#C8102E] text-white font-black uppercase text-xs tracking-wider py-2.5 px-4 flex items-center gap-1.5 transition-colors cursor-pointer select-none rounded-none"
+                    className="bg-black hover:bg-brand-primary text-white font-black uppercase text-xs tracking-wider py-2.5 px-4 flex items-center gap-1.5 transition-colors cursor-pointer select-none rounded-none"
                 >
                     <Plus size={14} />
                     Invitar Usuario
@@ -233,7 +233,7 @@ export default function Users() {
             {isCreateOpen && (
                 <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
                     <div className="bg-white border-2 border-neutral-200 w-full max-w-xl p-6 shadow-2xl relative">
-                        <div className="absolute top-0 left-0 w-full h-1 bg-[#C8102E]"></div>
+                        <div className="absolute top-0 left-0 w-full h-1 bg-brand-primary"></div>
                         <button 
                             onClick={() => setIsCreateOpen(false)}
                             className="absolute top-4 right-4 text-neutral-400 hover:text-black"
@@ -250,9 +250,9 @@ export default function Users() {
                                         type="text" 
                                         placeholder="ej. pedro_g"
                                         {...registerCreate('username', { required: 'Usuario es obligatorio' })}
-                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-[#C8102E] text-xs font-semibold rounded-none"
+                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-brand-primary text-xs font-semibold rounded-none"
                                     />
-                                    {createErrors.username && <p className="text-2xs font-bold text-[#C8102E] mt-0.5">{createErrors.username.message}</p>}
+                                    {createErrors.username && <p className="text-2xs font-bold text-brand-primary mt-0.5">{createErrors.username.message}</p>}
                                 </div>
                                 <div>
                                     <label className="block text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-1">Correo Electrónico</label>
@@ -260,9 +260,9 @@ export default function Users() {
                                         type="email" 
                                         placeholder="pedro.gomez@coatlx.com"
                                         {...registerCreate('email', { required: 'Correo es obligatorio' })}
-                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-[#C8102E] text-xs font-semibold rounded-none"
+                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-brand-primary text-xs font-semibold rounded-none"
                                     />
-                                    {createErrors.email && <p className="text-2xs font-bold text-[#C8102E] mt-0.5">{createErrors.email.message}</p>}
+                                    {createErrors.email && <p className="text-2xs font-bold text-brand-primary mt-0.5">{createErrors.email.message}</p>}
                                 </div>
                             </div>
 
@@ -276,15 +276,15 @@ export default function Users() {
                                             required: 'Contraseña es obligatoria',
                                             minLength: { value: 8, message: 'Mínimo 8 caracteres' }
                                         })}
-                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-[#C8102E] text-xs font-semibold rounded-none"
+                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-brand-primary text-xs font-semibold rounded-none"
                                     />
-                                    {createErrors.password && <p className="text-2xs font-bold text-[#C8102E] mt-0.5">{createErrors.password.message}</p>}
+                                    {createErrors.password && <p className="text-2xs font-bold text-brand-primary mt-0.5">{createErrors.password.message}</p>}
                                 </div>
                                 <div>
                                     <label className="block text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-1">Género</label>
                                     <select 
                                         {...registerCreate('genero')}
-                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-[#C8102E] text-xs font-bold rounded-none"
+                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-brand-primary text-xs font-bold rounded-none"
                                     >
                                         <option value="M">Masculino</option>
                                         <option value="F">Femenino</option>
@@ -299,7 +299,7 @@ export default function Users() {
                                     <input 
                                         type="text" 
                                         {...registerCreate('nombres')}
-                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-[#C8102E] text-xs font-semibold rounded-none"
+                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-brand-primary text-xs font-semibold rounded-none"
                                     />
                                 </div>
                                 <div>
@@ -307,7 +307,7 @@ export default function Users() {
                                     <input 
                                         type="text" 
                                         {...registerCreate('apellidos')}
-                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-[#C8102E] text-xs font-semibold rounded-none"
+                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-brand-primary text-xs font-semibold rounded-none"
                                     />
                                 </div>
                             </div>
@@ -317,7 +317,7 @@ export default function Users() {
                                     <input 
                                         type="checkbox" 
                                         {...registerCreate('is_staff')}
-                                        className="accent-[#C8102E] h-4 w-4"
+                                        className="accent-brand-primary h-4 w-4"
                                     />
                                     ¿Es Administrador de Sistema?
                                 </label>
@@ -334,7 +334,7 @@ export default function Users() {
                                                     type="checkbox" 
                                                     value={g.id}
                                                     {...registerCreate('groups')}
-                                                    className="accent-[#C8102E] h-3.5 w-3.5"
+                                                    className="accent-brand-primary h-3.5 w-3.5"
                                                 />
                                                 {g.name}
                                             </label>
@@ -346,7 +346,7 @@ export default function Users() {
                             <button 
                                 type="submit"
                                 disabled={createUserMutation.isPending}
-                                className="w-full bg-black hover:bg-[#C8102E] text-white py-3 px-4 font-black uppercase tracking-widest text-xs transition-colors flex items-center justify-center rounded-none cursor-pointer"
+                                className="w-full bg-black hover:bg-brand-primary text-white py-3 px-4 font-black uppercase tracking-widest text-xs transition-colors flex items-center justify-center rounded-none cursor-pointer"
                             >
                                 {createUserMutation.isPending ? 'CREANDO...' : 'INVITAR OPERADOR'}
                             </button>
@@ -359,7 +359,7 @@ export default function Users() {
             {isEditOpen && editingUser && (
                 <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
                     <div className="bg-white border-2 border-neutral-200 w-full max-w-xl p-6 shadow-2xl relative">
-                        <div className="absolute top-0 left-0 w-full h-1 bg-[#C8102E]"></div>
+                        <div className="absolute top-0 left-0 w-full h-1 bg-brand-primary"></div>
                         <button 
                             onClick={() => {
                                 setIsEditOpen(false);
@@ -380,18 +380,18 @@ export default function Users() {
                                     <input 
                                         type="text" 
                                         {...registerEdit('nombres', { required: 'Nombre es obligatorio' })}
-                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-[#C8102E] text-xs font-semibold rounded-none"
+                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-brand-primary text-xs font-semibold rounded-none"
                                     />
-                                    {editErrors.nombres && <p className="text-2xs font-bold text-[#C8102E] mt-0.5">{editErrors.nombres.message}</p>}
+                                    {editErrors.nombres && <p className="text-2xs font-bold text-brand-primary mt-0.5">{editErrors.nombres.message}</p>}
                                 </div>
                                 <div>
                                     <label className="block text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-1">Apellidos</label>
                                     <input 
                                         type="text" 
                                         {...registerEdit('apellidos', { required: 'Apellidos son obligatorios' })}
-                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-[#C8102E] text-xs font-semibold rounded-none"
+                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-brand-primary text-xs font-semibold rounded-none"
                                     />
-                                    {editErrors.apellidos && <p className="text-2xs font-bold text-[#C8102E] mt-0.5">{editErrors.apellidos.message}</p>}
+                                    {editErrors.apellidos && <p className="text-2xs font-bold text-brand-primary mt-0.5">{editErrors.apellidos.message}</p>}
                                 </div>
                             </div>
 
@@ -401,15 +401,15 @@ export default function Users() {
                                     <input 
                                         type="email" 
                                         {...registerEdit('email', { required: 'Correo es obligatorio' })}
-                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-[#C8102E] text-xs font-semibold rounded-none"
+                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-brand-primary text-xs font-semibold rounded-none"
                                     />
-                                    {editErrors.email && <p className="text-2xs font-bold text-[#C8102E] mt-0.5">{editErrors.email.message}</p>}
+                                    {editErrors.email && <p className="text-2xs font-bold text-brand-primary mt-0.5">{editErrors.email.message}</p>}
                                 </div>
                                 <div>
                                     <label className="block text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-1">Género</label>
                                     <select 
                                         {...registerEdit('genero')}
-                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-[#C8102E] text-xs font-bold rounded-none"
+                                        className="w-full px-3 py-1.5 border-2 border-neutral-200 focus:outline-none focus:border-brand-primary text-xs font-bold rounded-none"
                                     >
                                         <option value="M">Masculino</option>
                                         <option value="F">Femenino</option>
@@ -423,7 +423,7 @@ export default function Users() {
                                     <input 
                                         type="checkbox" 
                                         {...registerEdit('is_staff')}
-                                        className="accent-[#C8102E] h-4 w-4"
+                                        className="accent-brand-primary h-4 w-4"
                                     />
                                     ¿Es Staff/Admin?
                                 </label>
@@ -431,7 +431,7 @@ export default function Users() {
                                     <input 
                                         type="checkbox" 
                                         {...registerEdit('is_active')}
-                                        className="accent-[#C8102E] h-4 w-4"
+                                        className="accent-brand-primary h-4 w-4"
                                     />
                                     ¿Cuenta Activa?
                                 </label>
@@ -448,7 +448,7 @@ export default function Users() {
                                                     type="checkbox" 
                                                     value={g.id}
                                                     {...registerEdit('groups')}
-                                                    className="accent-[#C8102E] h-3.5 w-3.5"
+                                                    className="accent-brand-primary h-3.5 w-3.5"
                                                 />
                                                 {g.name}
                                             </label>
@@ -460,7 +460,7 @@ export default function Users() {
                             <button 
                                 type="submit"
                                 disabled={updateUserMutation.isPending}
-                                className="w-full bg-black hover:bg-[#C8102E] text-white py-3 px-4 font-black uppercase tracking-widest text-xs transition-colors flex items-center justify-center rounded-none cursor-pointer"
+                                className="w-full bg-black hover:bg-brand-primary text-white py-3 px-4 font-black uppercase tracking-widest text-xs transition-colors flex items-center justify-center rounded-none cursor-pointer"
                             >
                                 {updateUserMutation.isPending ? 'GUARDANDO...' : 'GUARDAR CAMBIOS'}
                             </button>

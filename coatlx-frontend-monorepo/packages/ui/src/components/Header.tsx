@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import type { User } from '../types';
-import { cn } from '../utils';
+import { cn, getPhotoUrl } from '../utils';
 
 type HeaderDropdownItem = {
     label: string;
@@ -33,7 +33,7 @@ export default function Header({
     onLogout, 
     logoSrc = '/oz-logo.png', 
     brandTitle = 'CoatlX', 
-    brandSubtitle = 'Sistemas',
+    brandSubtitle = 'Systems',
     customMenuItems
 }: HeaderProps) {
     const navigate = useNavigate();
@@ -99,12 +99,12 @@ export default function Header({
                         <div className="flex h-7 w-7 items-center justify-center bg-neutral-800 text-xs font-black text-white uppercase rounded-sm border border-neutral-700 overflow-hidden">
                             {user?.foto ? (
                                 <img 
-                                    src={user.foto.startsWith('http') ? user.foto : `http://127.0.0.1:8000${user.foto}`} 
+                                    src={getPhotoUrl(user.foto) || ''} 
                                     alt="Avatar" 
                                     className="h-full w-full object-cover"
                                 />
                             ) : (
-                                user?.nombres ? user.nombres[0] : (user?.username ? user.username[0] : 'U')
+                                <UserIcon size={14} className="text-neutral-400" />
                             )}
                         </div>
                         <div className="hidden flex-col items-start leading-none md:flex">

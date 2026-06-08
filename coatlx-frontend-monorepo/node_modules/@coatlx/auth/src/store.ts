@@ -11,6 +11,7 @@ export interface User {
     is_active?: boolean;
     is_superuser?: boolean;
     groups?: any[];
+    foto?: string;
 }
 
 interface AuthState {

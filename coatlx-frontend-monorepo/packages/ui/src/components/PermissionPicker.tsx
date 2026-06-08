@@ -57,9 +57,9 @@ function ModelRow({ model, permissions, selectedIds, onToggle, onToggleAll }: Mo
                 <button
                     type="button"
                     onClick={() => onToggleAll(ids, !allSelected)}
-                    className="text-neutral-400 hover:text-[#C8102E] transition-colors"
+                    className="text-neutral-400 hover:text-brand-primary transition-colors"
                 >
-                    {allSelected ? <CheckSquare size={14} className="text-[#C8102E]" /> : someSelected ? <Minus size={14} className="text-orange-400" /> : <Square size={14} />}
+                    {allSelected ? <CheckSquare size={14} className="text-brand-primary" /> : someSelected ? <Minus size={14} className="text-orange-400" /> : <Square size={14} />}
                 </button>
                 <span className="text-[10px] font-black uppercase tracking-widest text-neutral-500">{model}</span>
             </div>
@@ -69,13 +69,13 @@ function ModelRow({ model, permissions, selectedIds, onToggle, onToggleAll }: Mo
                     return (
                         <label key={perm.id} className={cn(
                             "flex items-center gap-2 px-2 py-1.5 border cursor-pointer transition-all text-[10px] font-bold",
-                            checked ? "border-[#C8102E] bg-[#C8102E]/5 text-neutral-900" : "border-neutral-100 hover:border-neutral-300 text-neutral-500"
+                            checked ? "border-brand-primary bg-brand-primary/5 text-neutral-900" : "border-neutral-100 hover:border-neutral-300 text-neutral-500"
                         )}>
                             <input
                                 type="checkbox"
                                 checked={checked}
                                 onChange={() => onToggle(perm.id)}
-                                className="accent-[#C8102E] h-3 w-3 shrink-0"
+                                className="accent-brand-primary h-3 w-3 shrink-0"
                             />
                             <span className="truncate">{perm.name}</span>
                         </label>
@@ -119,7 +119,7 @@ export default function PermissionPicker({ allPermissions, selectedIds, onChange
                             open ? "bg-neutral-950" : "hover:bg-neutral-50"
                         )}>
                             <button type="button" onClick={() => toggleAll(allIds, !allSel)} className="shrink-0">
-                                {allSel ? <CheckSquare size={15} className="text-[#C8102E]" /> : someSel ? <Minus size={15} className="text-orange-400" /> : <Square size={15} className={open ? "text-neutral-500" : "text-neutral-400"} />}
+                                {allSel ? <CheckSquare size={15} className="text-brand-primary" /> : someSel ? <Minus size={15} className="text-orange-400" /> : <Square size={15} className={open ? "text-neutral-500" : "text-neutral-400"} />}
                             </button>
                             <button type="button" onClick={() => toggleApp(g.app_label)} className="flex-1 flex items-center gap-2 text-left">
                                 <span className={cn("text-[11px] font-black uppercase tracking-widest flex-1", open ? "text-white" : "text-neutral-700")}>

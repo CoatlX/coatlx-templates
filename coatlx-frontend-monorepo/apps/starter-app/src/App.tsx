@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { useAuthStore } from '@coatlx/auth';
+import { useAuthStore, api } from '@coatlx/auth';
 import { Header, Sidebar } from '@coatlx/ui';
 import type { MenuItem } from '@coatlx/ui';
 import { LayoutDashboard, Users as UsersIcon, Settings, User as UserIcon, Shield } from 'lucide-react';
@@ -32,6 +32,18 @@ function MainLayout() {
     const { user, logout } = useAuthStore();
     const { isSidebarOpen, toggleSidebar } = useUIStore();
     const location = useLocation();
+
+    // Fetch fresh user profile on mount to sync avatar and metadata
+    useEffect(() => {
+        if (user) {
+            api.get('/profile/')
+                .then(res => {
+                    useAuthStore.setState({ user: res.data });
+                    localStorage.setItem('user', JSON.stringify(res.data));
+                })
+                .catch(() => {});
+        }
+    }, []);
     
     // Determine active menu item based on current route path
     const getActiveSection = () => {

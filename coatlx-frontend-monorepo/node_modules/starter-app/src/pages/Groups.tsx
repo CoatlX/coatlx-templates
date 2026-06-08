@@ -96,10 +96,10 @@ export default function Groups() {
     return (
         <div className="flex flex-col gap-6">
             {/* Header */}
-            <div className="flex items-start justify-between border-l-4 border-[#C8102E] pl-5">
+            <div className="flex items-start justify-between border-l-4 border-brand-primary pl-5">
                 <div>
                     <h1 className="text-2xl font-black tracking-tight text-neutral-900">
-                        Gestión de <span className="text-[#C8102E]">Grupos y Roles</span>
+                        Gestión de <span className="text-brand-primary">Grupos y Roles</span>
                     </h1>
                     <p className="text-neutral-500 font-medium text-sm mt-1">
                         Crea roles organizacionales y asigna permisos detallados del sistema.
@@ -107,7 +107,7 @@ export default function Groups() {
                 </div>
                 <button
                     onClick={openCreateModal}
-                    className="bg-black hover:bg-[#C8102E] text-white font-black uppercase text-xs tracking-wider py-2.5 px-4 flex items-center gap-1.5 transition-colors cursor-pointer select-none rounded-none"
+                    className="bg-black hover:bg-brand-primary text-white font-black uppercase text-xs tracking-wider py-2.5 px-4 flex items-center gap-1.5 transition-colors cursor-pointer select-none rounded-none"
                 >
                     <Plus size={14} />
                     Nuevo Grupo
@@ -129,7 +129,7 @@ export default function Groups() {
                         </div>
                     ) : (
                         groups.map(group => (
-                            <div key={group.id} className="bg-white border-2 border-neutral-200 p-6 rounded-none flex flex-col justify-between hover:border-[#C8102E] transition-all group">
+                            <div key={group.id} className="bg-white border-2 border-neutral-200 p-6 rounded-none flex flex-col justify-between hover:border-brand-primary transition-all group">
                                 <div>
                                     <div className="flex items-start justify-between border-b border-neutral-100 pb-3 mb-4">
                                         <div className="flex items-center gap-2">
@@ -148,7 +148,7 @@ export default function Groups() {
                                             </button>
                                             <button
                                                 onClick={() => handleDelete(group.id, group.name)}
-                                                className="p-1 border border-neutral-200 hover:border-[#C8102E] text-neutral-500 hover:text-[#C8102E] transition-colors"
+                                                className="p-1 border border-neutral-200 hover:border-brand-primary text-neutral-500 hover:text-brand-primary transition-colors"
                                                 title="Eliminar Grupo"
                                             >
                                                 <Trash2 size={12} />
@@ -171,7 +171,7 @@ export default function Groups() {
                                             <span className="text-[10px] text-neutral-400 italic">Sin permisos asociados</span>
                                         )}
                                         {Array.isArray(group.permissions) && group.permissions.length > 8 && (
-                                            <span className="px-2 py-0.5 text-[9px] font-bold bg-[#C8102E]/10 text-[#C8102E] rounded-none border border-[#C8102E]/20">
+                                            <span className="px-2 py-0.5 text-[9px] font-bold bg-brand-primary/10 text-brand-primary rounded-none border border-brand-primary/20">
                                                 +{group.permissions.length - 8} más
                                             </span>
                                         )}
@@ -187,7 +187,7 @@ export default function Groups() {
             {isCreateOpen && (
                 <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
                     <div className="bg-white border-2 border-neutral-200 w-full max-w-2xl p-6 shadow-2xl relative">
-                        <div className="absolute top-0 left-0 w-full h-1 bg-[#C8102E]"></div>
+                        <div className="absolute top-0 left-0 w-full h-1 bg-brand-primary"></div>
                         <button 
                             onClick={() => setIsCreateOpen(false)}
                             className="absolute top-4 right-4 text-neutral-400 hover:text-black"
@@ -203,9 +203,9 @@ export default function Groups() {
                                     type="text" 
                                     placeholder="ej. Supervisor Técnico"
                                     {...registerCreate('name', { required: 'El nombre es obligatorio' })}
-                                    className="w-full px-3 py-2 border-2 border-neutral-200 focus:outline-none focus:border-[#C8102E] text-xs font-semibold rounded-none"
+                                    className="w-full px-3 py-2 border-2 border-neutral-200 focus:outline-none focus:border-brand-primary text-xs font-semibold rounded-none"
                                 />
-                                {createErrors.name && <p className="text-2xs font-bold text-[#C8102E] mt-0.5">{createErrors.name.message}</p>}
+                                {createErrors.name && <p className="text-2xs font-bold text-brand-primary mt-0.5">{createErrors.name.message}</p>}
                             </div>
 
                             {/* Permission Selector */}
@@ -221,7 +221,7 @@ export default function Groups() {
                             <button 
                                 type="submit"
                                 disabled={createGroupMutation.isPending}
-                                className="w-full bg-black hover:bg-[#C8102E] text-white py-3 px-4 font-black uppercase tracking-widest text-xs transition-colors flex items-center justify-center rounded-none cursor-pointer"
+                                className="w-full bg-black hover:bg-brand-primary text-white py-3 px-4 font-black uppercase tracking-widest text-xs transition-colors flex items-center justify-center rounded-none cursor-pointer"
                             >
                                 {createGroupMutation.isPending ? 'CREANDO...' : 'CREAR GRUPO'}
                             </button>
@@ -234,7 +234,7 @@ export default function Groups() {
             {isEditOpen && editingGroup && (
                 <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
                     <div className="bg-white border-2 border-neutral-200 w-full max-w-2xl p-6 shadow-2xl relative">
-                        <div className="absolute top-0 left-0 w-full h-1 bg-[#C8102E]"></div>
+                        <div className="absolute top-0 left-0 w-full h-1 bg-brand-primary"></div>
                         <button 
                             onClick={() => {
                                 setIsEditOpen(false);
@@ -254,9 +254,9 @@ export default function Groups() {
                                 <input 
                                     type="text" 
                                     {...registerEdit('name', { required: 'El nombre es obligatorio' })}
-                                    className="w-full px-3 py-2 border-2 border-neutral-200 focus:outline-none focus:border-[#C8102E] text-xs font-semibold rounded-none"
+                                    className="w-full px-3 py-2 border-2 border-neutral-200 focus:outline-none focus:border-brand-primary text-xs font-semibold rounded-none"
                                 />
-                                {editErrors.name && <p className="text-2xs font-bold text-[#C8102E] mt-0.5">{editErrors.name.message}</p>}
+                                {editErrors.name && <p className="text-2xs font-bold text-brand-primary mt-0.5">{editErrors.name.message}</p>}
                             </div>
 
                             {/* Permission Selector */}
@@ -272,7 +272,7 @@ export default function Groups() {
                             <button 
                                 type="submit"
                                 disabled={updateGroupMutation.isPending}
-                                className="w-full bg-black hover:bg-[#C8102E] text-white py-3 px-4 font-black uppercase tracking-widest text-xs transition-colors flex items-center justify-center rounded-none cursor-pointer"
+                                className="w-full bg-black hover:bg-brand-primary text-white py-3 px-4 font-black uppercase tracking-widest text-xs transition-colors flex items-center justify-center rounded-none cursor-pointer"
                             >
                                 {updateGroupMutation.isPending ? 'GUARDANDO...' : 'GUARDAR CAMBIOS'}
                             </button>

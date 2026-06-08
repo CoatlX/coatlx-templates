@@ -1,6 +1,7 @@
 import { useForm } from 'react-hook-form';
 import { useEffect, useState, useRef } from 'react';
 import { useAuthStore, api } from '@coatlx/auth';
+import { getPhotoUrl } from '@coatlx/ui';
 import { toast } from 'react-hot-toast';
 import { User as UserIcon, Loader2, Save, Camera, Trash2 } from 'lucide-react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -41,12 +42,7 @@ export default function Profile() {
                 apellidos: profileUser.apellidos || '',
                 genero: profileUser.genero || ''
             });
-            if (profileUser.foto) {
-                const url = profileUser.foto.startsWith('http') ? profileUser.foto : `http://127.0.0.1:8000${profileUser.foto}`;
-                setPreviewUrl(url);
-            } else {
-                setPreviewUrl(null);
-            }
+            setPreviewUrl(getPhotoUrl(profileUser.foto));
             setSelectedFile(null);
             setShouldDeletePhoto(false);
         }

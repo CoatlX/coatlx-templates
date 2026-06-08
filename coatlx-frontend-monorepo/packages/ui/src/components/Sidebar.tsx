@@ -29,7 +29,7 @@ export default function Sidebar({
     menuItems,
     logoSrc = '/oz-logo.png',
     brandTitle = 'CoatlX',
-    brandSubtitle = 'Sistemas'
+    brandSubtitle = 'Systems'
 }: SidebarProps) {
     const navigate = useNavigate();
     const isAdmin = user?.is_staff || user?.is_superuser;
@@ -77,7 +77,7 @@ export default function Sidebar({
                         <input
                             type="text"
                             placeholder="Buscar..."
-                            className="w-full bg-neutral-900 border border-neutral-800 py-3 pl-10 pr-4 text-xs font-semibold tracking-wide text-white focus:border-[#C8102E] outline-none rounded-none"
+                            className="w-full bg-neutral-900 border border-neutral-800 py-3 pl-10 pr-4 text-xs font-semibold tracking-wide text-white focus:border-brand-primary outline-none rounded-none"
                         />
                     </div>
                 </div>

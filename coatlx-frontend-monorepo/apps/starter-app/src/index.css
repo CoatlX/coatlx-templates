@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@source "../../../packages/ui/src/**/*.{ts,tsx}";
+
 @theme {
   /* CoatlX Dynamic Branding & Themes */
   --color-brand-primary: var(--theme-primary, #C8102E);

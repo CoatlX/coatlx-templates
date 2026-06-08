@@ -1,4 +1,4 @@
-export { cn } from './utils';
+export { cn, getPhotoUrl } from './utils';
 export type { User, MenuItem } from './types';
 
 // Components
