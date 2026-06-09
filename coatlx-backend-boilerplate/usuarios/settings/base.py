@@ -54,12 +54,7 @@ DJANGO_APPS = (
 # Define una tupla para las aplicaciones creadas específicamente para este proyecto.
 LOCAL_APPS = (
     # Aquí se registra la aplicación 'users'. Es importante usar la ruta completa si está en una carpeta 'applications'.
-
     'applications.users.apps.UsersConfig',
-    'applications.groups.apps.GroupsConfig',
-    'applications.admins.apps.AdminsConfig',
-    'applications.passwords.apps.PasswordsConfig',
-    #'applications.home',
 )
 
 # Define una tupla para aplicaciones de terceros que se instalen (ej. Django REST Framework, Crispy Forms, etc.).

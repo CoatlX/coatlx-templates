@@ -22,30 +22,15 @@ from django.urls import path, include
 from django.conf import settings
 # Importa la función 'static' para servir archivos estáticos y de medios durante el desarrollo.
 from django.conf.urls.static import static
-# Importa la vista 'JavaScriptCatalog', que genera un archivo JavaScript para las traducciones.
-from django.views.i18n import JavaScriptCatalog
 
 
 
-# 'urlpatterns' es una lista que Django recorre en orden para encontrar una coincidencia con la URL solicitada por el navegador.
 urlpatterns = [
     # Define la ruta para el sitio de administración de Django. Cualquier URL que comience con 'admin/' será manejada por él.
     path('admin/', admin.site.urls),
-    # Incluye las URLs de la aplicación 'home'. La ruta '' ahora apunta a HomePageView.
-    path('', include('applications.home.urls')),
     # Incluye todas las URLs definidas en el archivo 'urls.py' de la aplicación 'users'.
     # La cadena vacía '' significa que las URLs de 'users' se añadirán directamente a la raíz del sitio (ej. /login/, /logout/).
     path('', include('applications.users.urls')),
-    # Incluye las URLs de la aplicación 'groups' (ej. /groups/, /groups/new/).
-    path('', include('applications.groups.urls')),
-    # Incluye las URLs de la aplicación 'passwords' (ej. /reset-password/).
-    path('', include('applications.passwords.urls')),
-    # Incluye las URLs de la aplicación 'admins' (ej. /register_admin/, /user_list/).
-    path('', include('applications.admins.urls')),
-    # Define la ruta '/jsi18n/'. Cuando se accede a esta URL, la vista 'JavaScriptCatalog' genera y sirve
-    # un archivo JavaScript que contiene las cadenas de traducción y funciones como 'interpolate'.
-    # Es crucial para que los widgets del admin (como el que acabamos de arreglar) funcionen fuera del sitio de administración.
-    path('jsi18n/', JavaScriptCatalog.as_view(), name='javascript-catalog'),
 ]
 
 # Este bloque solo se ejecuta si el proyecto está en modo de desarrollo (settings.DEBUG es True).

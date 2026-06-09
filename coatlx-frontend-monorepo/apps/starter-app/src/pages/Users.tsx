@@ -8,7 +8,7 @@ import {
     useDeleteUserMutation,
     useGroupsQuery
 } from '../hooks/useUsers';
-import { DataTable } from '@coatlx/ui';
+import { DataTable, ConfirmDeleteDrawer } from '@coatlx/ui';
 import type { ColumnDef, User } from '@coatlx/ui';
 import { Plus, Edit2, Trash2, X, ShieldAlert, CheckCircle, Database } from 'lucide-react';
 import { toast } from 'react-hot-toast';
@@ -25,6 +25,8 @@ export default function Users() {
     const [isCreateOpen, setIsCreateOpen] = useState(false);
     const [isEditOpen, setIsEditOpen] = useState(false);
     const [editingUser, setEditingUser] = useState<User | null>(null);
+    const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+    const [deletingUser, setDeletingUser] = useState<User | null>(null);
 
     const { register: registerCreate, handleSubmit: handleCreateSubmit, reset: resetCreate, formState: { errors: createErrors } } = useForm({
         defaultValues: {
@@ -35,7 +37,7 @@ export default function Users() {
             apellidos: '',
             genero: 'M',
             is_staff: false,
-            groups: [] as number[]
+            groups: [] as string[]
         }
     });
 
@@ -47,7 +49,7 @@ export default function Users() {
             genero: 'M',
             is_staff: false,
             is_active: true,
-            groups: [] as number[]
+            groups: [] as string[]
         }
     });
 
@@ -92,18 +94,27 @@ export default function Users() {
             genero: user.genero || 'M',
             is_staff: !!user.is_staff,
             is_active: user.is_active !== false,
-            groups: Array.isArray(user.groups) ? user.groups.map((g: any) => g.id) : []
+            groups: Array.isArray(user.groups) ? user.groups.map((g: any) => String(g.id)) : []
         });
     };
 
-    const handleDelete = (id: string | number) => {
-        if (id === currentUser?.id) {
+    const openDeleteDrawer = (user: User) => {
+        if (user.id === currentUser?.id) {
             toast.error('No puedes desactivar tu propia cuenta.');
             return;
         }
-        if (confirm('¿Estás seguro de que deseas desactivar este usuario (Soft Delete)?')) {
-            deleteUserMutation.mutate(id);
-        }
+        setDeletingUser(user);
+        setIsDeleteOpen(true);
+    };
+
+    const handleConfirmDelete = () => {
+        if (!deletingUser) return;
+        deleteUserMutation.mutate(deletingUser.id, {
+            onSuccess: () => {
+                setIsDeleteOpen(false);
+                setDeletingUser(null);
+            }
+        });
     };
 
     const columns: ColumnDef<User>[] = [
@@ -169,7 +180,7 @@ export default function Users() {
                     </button>
                     {row.original.is_active !== false && (
                         <button
-                            onClick={() => handleDelete(row.original.id)}
+                            onClick={() => openDeleteDrawer(row.original)}
                             className="p-1 border border-neutral-300 hover:border-brand-primary hover:bg-brand-primary/5 text-neutral-600 hover:text-brand-primary transition-colors"
                             title="Desactivar Usuario"
                         >
@@ -468,6 +479,19 @@ export default function Users() {
                     </div>
                 </div>
             )}
+
+            {/* Drawer: Confirmar Eliminación (Soft Delete) */}
+            <ConfirmDeleteDrawer
+                isOpen={isDeleteOpen}
+                onClose={() => setIsDeleteOpen(false)}
+                onConfirm={handleConfirmDelete}
+                title="Desactivar Usuario"
+                itemName={deletingUser?.username || ''}
+                warningText="Esta acción desactivará al usuario en el sistema. Su cuenta permanecerá registrada pero no podrá iniciar sesión. Podrá ser reactivada por un administrador del sistema en el futuro."
+                confirmPlaceholder="Escribe el nombre de usuario para confirmar"
+                confirmButtonText="Desactivar Usuario (Soft Delete)"
+                isLoading={deleteUserMutation.isPending}
+            />
         </div>
     );
 }

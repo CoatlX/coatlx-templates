@@ -7,7 +7,7 @@ import {
     useUpdateGroupMutation, 
     useDeleteGroupMutation 
 } from '../hooks/useUsers';
-import { PermissionPicker } from '@coatlx/ui';
+import { PermissionPicker, ConfirmDeleteDrawer } from '@coatlx/ui';
 import { Plus, Edit2, Trash2, X, Shield, Users, Loader2 } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 
@@ -23,6 +23,8 @@ export default function Groups() {
     const [isEditOpen, setIsEditOpen] = useState(false);
     const [editingGroup, setEditingGroup] = useState<any | null>(null);
     const [selectedPermissions, setSelectedPermissions] = useState<number[]>([]);
+    const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+    const [deletingGroup, setDeletingGroup] = useState<any | null>(null);
 
     const { register: registerCreate, handleSubmit: handleCreateSubmit, reset: resetCreate, formState: { errors: createErrors } } = useForm({
         defaultValues: {
@@ -85,10 +87,19 @@ export default function Groups() {
         });
     };
 
-    const handleDelete = (id: number, name: string) => {
-        if (confirm(`¿Estás seguro de que deseas eliminar el grupo "${name}"?`)) {
-            deleteGroupMutation.mutate(id);
-        }
+    const openDeleteDrawer = (group: any) => {
+        setDeletingGroup(group);
+        setIsDeleteOpen(true);
+    };
+
+    const handleConfirmDelete = () => {
+        if (!deletingGroup) return;
+        deleteGroupMutation.mutate(deletingGroup.id, {
+            onSuccess: () => {
+                setIsDeleteOpen(false);
+                setDeletingGroup(null);
+            }
+        });
     };
 
     const isLoading = isLoadingGroups || isLoadingPermissions;
@@ -147,7 +158,7 @@ export default function Groups() {
                                                 <Edit2 size={12} />
                                             </button>
                                             <button
-                                                onClick={() => handleDelete(group.id, group.name)}
+                                                onClick={() => openDeleteDrawer(group)}
                                                 className="p-1 border border-neutral-200 hover:border-brand-primary text-neutral-500 hover:text-brand-primary transition-colors"
                                                 title="Eliminar Grupo"
                                             >
@@ -270,16 +281,29 @@ export default function Groups() {
                             </div>
 
                             <button 
-                                type="submit"
-                                disabled={updateGroupMutation.isPending}
-                                className="w-full bg-black hover:bg-brand-primary text-white py-3 px-4 font-black uppercase tracking-widest text-xs transition-colors flex items-center justify-center rounded-none cursor-pointer"
-                            >
-                                {updateGroupMutation.isPending ? 'GUARDANDO...' : 'GUARDAR CAMBIOS'}
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            )}
+                                                type="submit"
+                                                disabled={updateGroupMutation.isPending}
+                                                className="w-full bg-black hover:bg-brand-primary text-white py-3 px-4 font-black uppercase tracking-widest text-xs transition-colors flex items-center justify-center rounded-none cursor-pointer"
+                                            >
+                                                {updateGroupMutation.isPending ? 'GUARDANDO...' : 'GUARDAR CAMBIOS'}
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            )}
+
+            {/* Drawer: Confirmar Eliminación (Física) */}
+            <ConfirmDeleteDrawer
+                isOpen={isDeleteOpen}
+                onClose={() => setIsDeleteOpen(false)}
+                onConfirm={handleConfirmDelete}
+                title="Eliminar Grupo"
+                itemName={deletingGroup?.name || ''}
+                warningText="Esta acción eliminará permanentemente el grupo de la base de datos. Ningún usuario podrá estar asignado a este rol y sus permisos vinculados se desasociarán inmediatamente. Esta acción es irreversible."
+                confirmPlaceholder="Escribe el nombre del grupo para confirmar"
+                confirmButtonText="Eliminar Grupo"
+                isLoading={deleteGroupMutation.isPending}
+            />
         </div>
     );
 }

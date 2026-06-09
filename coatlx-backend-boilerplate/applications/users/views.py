@@ -359,10 +359,12 @@ class UserDetailAPIView(APIView):
             user.is_active = bool(request.data['is_active'])
         user.save()
 
+        # Re-obtener el usuario para evitar el caché de prefetch y devolver la relación de grupos actualizada
+        updated_user = self._get_user(pk)
         return Response(
             {
                 'message': 'Usuario actualizado correctamente.',
-                'user': UserSerializer(user).data,
+                'user': UserSerializer(updated_user).data,
             },
             status=status.HTTP_200_OK
         )
